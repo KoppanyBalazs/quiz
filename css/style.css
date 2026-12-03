@@ -1,0 +1,9 @@
+.quiz1, .quiz2 .daily{
+    background-image: url(../img/6.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.quiz2{
+    background-image: url(../img/4.png);
+}
