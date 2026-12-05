@@ -81,3 +81,7 @@ footer {
     border-color: #05a895;
     border-width: 3px;
 }
+
+.inputform {
+    background-color: #ffb800 !important;
+}
