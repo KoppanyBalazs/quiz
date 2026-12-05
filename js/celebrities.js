@@ -1,0 +1,1 @@
+localStorage.setItem("type", 26)

@@ -7,6 +7,17 @@ body {
     font-style: normal;
     font-variation-settings:
         "GRAD" 0;
+    color: #333;
+}
+
+a{
+    color: #333;
+    text-decoration: none;
+}
+
+a:hover{
+    color: #333;
+    text-decoration: none;
 }
 
 .quiz1,
@@ -45,7 +56,6 @@ body {
 
 footer {
     background-color: #ffb800;
-    position: fixed;
     left: 0;
     bottom: 0;
     width: 100%;
