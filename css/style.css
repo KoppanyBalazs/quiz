@@ -1,20 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Aladin&family=Archivo+Black&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
-
-
-.quiz1,
-.quiz2 .daily {
-    background-image: url(../img/2.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-.quiz2 {
-    background-image: url(../img/4.png);
-}
-
-.fooldal {
-    background-image: url(../img/6.png);
+body {
     font-family: "Google Sans", sans-serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -23,7 +9,25 @@
         "GRAD" 0;
 }
 
-.settings {
+.quiz1,
+.quiz2 .daily,
+.fooldal,
+.beallitasok {
+    background-image: url(../img/6.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.quiz2 {
+    background-image: url(../img/4.png);
+}
+
+.quiz1 {
+    background-image: url(/img/2.png);
+}
+
+.settings,
+.vissza {
     background-color: #ffb800;
     display: inline-block;
     text-decoration: none;
@@ -56,4 +60,24 @@ footer {
     transform: scale(1.06);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
     transition: 0.3s;
+}
+
+.gamearea {
+    background-color: #ffb800;
+}
+
+.kerdes {
+    font-weight: 900;
+}
+
+.valasz {
+    background-color: #05a895;
+    border-color: #05a895;
+    border-width: 3px;
+}
+
+.valasz:hover {
+    background-color: #ffb800;
+    border-color: #05a895;
+    border-width: 3px;
 }
