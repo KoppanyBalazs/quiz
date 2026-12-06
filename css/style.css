@@ -10,12 +10,12 @@ body {
     color: #333;
 }
 
-a{
+a {
     color: #333;
     text-decoration: none;
 }
 
-a:hover{
+a:hover {
     color: #333;
     text-decoration: none;
 }
@@ -23,10 +23,15 @@ a:hover{
 .quiz1,
 .quiz2 .daily,
 .fooldal,
-.beallitasok {
+.beallitasok,
+.sports {
     background-image: url(../img/6.png);
     background-repeat: no-repeat;
     background-size: cover;
+}
+
+.daily {
+    background-image: url(../img/6.png);
 }
 
 .quiz2 {
@@ -34,7 +39,11 @@ a:hover{
 }
 
 .quiz1 {
-    background-image: url(/img/2.png);
+    background-image: url(../img/2.png);
+}
+
+.sports {
+    background-image: url(../img/8.png);
 }
 
 .settings,
@@ -45,7 +54,10 @@ a:hover{
     border-radius: 6px;
 }
 
-.cimdiv {
+
+.cimdiv,
+.dailyheader,
+.videoheader {
     color: #ffb800;
 }
 
