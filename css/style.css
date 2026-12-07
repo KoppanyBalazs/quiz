@@ -21,13 +21,16 @@ a:hover {
 }
 
 .quiz1,
-.quiz2,.daily,
+.quiz2,
+.daily,
 .fooldal,
 .beallitasok,
 .sports {
     background-image: url(../img/6.png);
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
 }
 
 .daily {
@@ -46,6 +49,7 @@ a:hover {
     background-image: url(../img/8.png);
 }
 
+
 .settings,
 .vissza {
     background-color: #ffb800;
@@ -54,15 +58,19 @@ a:hover {
     border-radius: 6px;
 }
 
-
 .cimdiv,
 .dailyheader,
-.videoheader {
+.videoheader,
+.sportsheader,
+.celebritiesheader,
+.sportheader {
     color: #ffb800;
 }
 
+
+
 .cim {
-    font-size: 70px;
+    font-size: 100px;
 
 }
 
@@ -71,7 +79,7 @@ footer {
     left: 0;
     bottom: 0;
     width: 100%;
-
+    position: fixed;
 }
 
 .card {
