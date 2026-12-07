@@ -5,27 +5,58 @@ var pont = 0
 var i = -1
 
 var len = 2
-var cat = localStorage.getItem("type")
+var cat = localStorage.getItem("category")
 var diff = "medium"
 var type = ""
-var answers
+var response
 var data
+var answers
 
 async function get_quiz(){
     //TODO: local storage-ből kivenni minden értéket
     try {
-        var response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
-        data = await response.json()
-        if(data.response_code == 1){
-            response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}`)
+        if(cat == -1){
+            response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
-            //TODO toast vagy valami idk
+            data = await data[data.length - 1]
+
+            if(data.results == undefined || data.results.length < 1 || data.time - Date.now() >= 86400000){
+                response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
+                data = await response.json()
+                let to_send = await data.results
+                console.log(to_send)
+
+                response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes", {
+                    method: "POST",
+                    headers: {
+                        "Content-type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        "time" : Date.now(),
+                        "results" : to_send
+                    })
+                })
+
+            }
+            else{
+                console.log("napi")
+            }
         }
-        data = await data.results
-        console.log("fut")
+        else{
+
+            response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
+            data = await response.json()
+
+            if(data.response_code == 1){//Ha nem volt elég kérdés adott típusból (I/H vagy választós), mindkét típust engedi
+                response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}`)
+                data = await response.json()
+                //TODO toast vagy valami idk
+            }
+            data = await data.results
+        }
     }
     catch(error){
-        alert(error)//Majd valami fasza modal
+        alert(error)//Majd valami bomba modal
     }
     next_question(-1)
 }
@@ -53,8 +84,10 @@ function next_question(j){
             btn.style.borderColor = "#a73c3c"
         }
     }
+
     i++
     points[0].innerHTML = `${pont}/${len}`
+
     if(i < len){
         answers = data[i].incorrect_answers.slice()
         answers.push(data[i].correct_answer)
