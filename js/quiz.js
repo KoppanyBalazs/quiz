@@ -2,8 +2,11 @@ const points = document.querySelectorAll(".points")
 const exit_modal = new bootstrap.Modal('#myModal')
 
 var pont = 0
+var time = 0
+var time_interval = null
 var i = -1
 
+var can_answer = true
 var len = 2
 var cat = localStorage.getItem("category")
 var diff = "medium"
@@ -13,7 +16,6 @@ var data
 var answers
 
 async function get_quiz(){
-    //TODO: local storage-ből kivenni minden értéket
     try {
         if(cat == -1){
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
@@ -38,9 +40,9 @@ async function get_quiz(){
                 })
 
             }
-            else{
-                console.log("napi")
-            }
+            data = data.results
+            len = data.length
+            time = len * 10
         }
         else{
 
@@ -72,7 +74,7 @@ function shuffle(array){
 }
 
 function next_question(j){
-    if(j > -1){
+    if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
         if(btn.innerHTML == data[i].correct_answer){
             pont++
@@ -84,27 +86,40 @@ function next_question(j){
             btn.style.borderColor = "#a73c3c"
         }
     }
-
-    i++
-    points[0].innerHTML = `${pont}/${len}`
-
-    if(i < len){
-        answers = data[i].incorrect_answers.slice()
-        answers.push(data[i].correct_answer)
-        shuffle(answers)
-        setTimeout(() => create_questions(), 1500)
+    else if(j == -1 && cat == -1){//Ha most hozom létre az első kérdést és a kategória a napi kvíz
+        time_interval = setInterval(() => {
+            time--
+            document.querySelector(".min").innerHTML = ((parseInt(time / 60) > 0) ? parseInt(time / 60) : "00")
+            document.querySelector(".sec").innerHTML = ((time % 60 > 0) ? time % 60 : "00")
+        }, 1000)
     }
-    else{
-        points[1].innerHTML = `${pont}/${len}`
-        exit_modal.show()
+
+    if(can_answer){
+        can_answer = false
+        i++
+        points[0].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+
+        if(i < len){
+            answers = data[i].incorrect_answers.slice()
+            answers.push(data[i].correct_answer)
+            shuffle(answers)
+            setTimeout(() => create_questions(), 1500)
+        }
+        else if(i >= len || time <= 0){
+            points[1].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+            time_interval = null
+            exit_modal.show()
+        }
     }
 }
 
 function create_questions(){
+    can_answer = true
     console.log(data[i].correct_answer)
     document.querySelector(".gamearea").innerHTML = 
         `
-        <h2 class="text-center py-5 fs-1 kerdes">${data[i].question}</h2>
+        <h2 class="text-center py-5 fs-1">Question ${i + 1}:</h2>
+        <h3 class="text-center py-5 fs-1 kerdes">${data[i].question}</h3>
         <div class="row pt-5 gap-4">
             <button type="button" onclick = "next_question(${0})" class="btn btn-lg col py-4 my-2 valasz v-${0}">${answers[0]}</button>
             <button type="button" onclick = "next_question(${1})" class="btn btn-lg col py-4 my-2 valasz v-${1}">${answers[1]}</button>
