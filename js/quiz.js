@@ -64,7 +64,7 @@ async function get_quiz(){
 }
 
 //Stack overflow my goat
-function shuffle(array){
+function shuffle(array) {
     for (var i = array.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var temp = array[i]
@@ -76,12 +76,12 @@ function shuffle(array){
 function next_question(j){
     if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
-        if(btn.innerHTML == data[i].correct_answer){
+        if (btn.innerHTML == data[i].correct_answer) {
             pont++
             btn.style.backgroundColor = "#22b35e"
             btn.style.borderColor = "#22b35e"
         }
-        else{
+        else {
             btn.style.backgroundColor = "#a73c3c"
             btn.style.borderColor = "#a73c3c"
         }
@@ -116,7 +116,7 @@ function next_question(j){
 function create_questions(){
     can_answer = true
     console.log(data[i].correct_answer)
-    document.querySelector(".gamearea").innerHTML = 
+    document.querySelector(".gamearea").innerHTML =
         `
         <h2 class="text-center py-5 fs-1">Question ${i + 1}:</h2>
         <h3 class="text-center py-5 fs-1 kerdes">${data[i].question}</h3>
@@ -126,7 +126,7 @@ function create_questions(){
         </div>
         `
         + ((data[i].type == "multiple") ?
-        `
+            `
         <div class="row pt-5 gap-4 pb-5">
             <button type="button" onclick = "next_question(${2})" class="btn btn-lg col py-4 my-2 valasz v-${2}">${answers[2]}</button>
             <button type="button" onclick = "next_question(${3})" class="btn btn-lg col py-4 my-2 valasz v-${3}">${answers[3]}</button>
