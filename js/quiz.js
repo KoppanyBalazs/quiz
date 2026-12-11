@@ -21,8 +21,8 @@ async function get_quiz(){
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
             data = await data[data.length - 1]
-
-            if(data.results == undefined || data.results.length < 1 || data.time - Date.now() >= 86400000){
+            console.log(Date.now() - data.time)
+            if(data.results == undefined || data.results.length < 1 || Date.now() - data.time >= 86400000){
                 response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
                 data = await response.json()
                 let to_send = await data.results
