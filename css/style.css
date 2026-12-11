@@ -69,11 +69,8 @@ a:hover {
     color: #ffb800;
 }
 
-.tablaheader{
-    font-size: 80px;
-}
 
-.tabla{
+.tabla {
     background-color: #ffb800;
 }
 
@@ -122,4 +119,44 @@ footer {
 .inputform {
     background-color: #ffb800 !important;
     margin-top: 100px;
+}
+
+.tablaheader {
+    font-size: 40px;
+}
+
+.inputform {
+    max-width: 300px;
+}
+
+@media (min-width: 578px) {
+    .tablaheader {
+        font-size: 55px;
+    }
+
+    .inputform {
+    max-width: 500px;
+}
+
+}
+
+@media (min-width: 768px) {
+    .tablaheader {
+        font-size: 65px;
+    }
+
+    .inputform {
+    max-width: 600px;
+}
+}
+
+
+@media (min-width: 1440px) {
+    .tablaheader {
+        font-size: 80px;
+    }
+
+    .inputform {
+    max-width: 1280px;
+}
 }
