@@ -10,6 +10,7 @@ var diff = "medium"
 var type = ""
 var answers
 var data
+var settings = { 'one': 1, 'two': 2, 'three': 3 };
 
 async function get_quiz(){
     //TODO: local storage-ből kivenni minden értéket
@@ -86,5 +87,7 @@ function create_questions(){
         ` : ``
         )
 }
+
+
 
 get_quiz()
