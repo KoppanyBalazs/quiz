@@ -21,13 +21,17 @@ a:hover {
 }
 
 .quiz1,
-.quiz2,.daily,
+.quiz2,
+.daily,
 .fooldal,
 .beallitasok,
-.sports {
+.sports,
+.leaderboard {
     background-image: url(../img/6.png);
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
 }
 
 .daily {
@@ -46,6 +50,7 @@ a:hover {
     background-image: url(../img/8.png);
 }
 
+
 .settings,
 .vissza {
     background-color: #ffb800;
@@ -54,16 +59,23 @@ a:hover {
     border-radius: 6px;
 }
 
-
 .cimdiv,
 .dailyheader,
-.videoheader {
+.videoheader,
+.sportsheader,
+.celebritiesheader,
+.sportheader,
+.tablaheader {
     color: #ffb800;
 }
 
-.cim {
-    font-size: 70px;
 
+.tabla {
+    background-color: #ffb800;
+}
+
+.cim {
+    font-size: 100px;
 }
 
 footer {
@@ -71,7 +83,7 @@ footer {
     left: 0;
     bottom: 0;
     width: 100%;
-
+    position: fixed;
 }
 
 .card {
@@ -106,4 +118,45 @@ footer {
 
 .inputform {
     background-color: #ffb800 !important;
+    margin-top: 100px;
+}
+
+.tablaheader {
+    font-size: 40px;
+}
+
+.inputform {
+    max-width: 300px;
+}
+
+@media (min-width: 578px) {
+    .tablaheader {
+        font-size: 55px;
+    }
+
+    .inputform {
+    max-width: 500px;
+}
+
+}
+
+@media (min-width: 768px) {
+    .tablaheader {
+        font-size: 65px;
+    }
+
+    .inputform {
+    max-width: 600px;
+}
+}
+
+
+@media (min-width: 1440px) {
+    .tablaheader {
+        font-size: 80px;
+    }
+
+    .inputform {
+    max-width: 1280px;
+}
 }
