@@ -14,7 +14,6 @@ var type = ""
 var response
 var data
 var answers
-var settings = { 'one': 1, 'two': 2, 'three': 3 };
 
 async function get_quiz(){
     try {
@@ -77,12 +76,12 @@ function shuffle(array) {
 function next_question(j){
     if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
-        if(btn.innerHTML == data[i].correct_answer){
+        if (btn.innerHTML == data[i].correct_answer) {
             pont++
             btn.style.backgroundColor = "#22b35e"
             btn.style.borderColor = "#22b35e"
         }
-        else{
+        else {
             btn.style.backgroundColor = "#a73c3c"
             btn.style.borderColor = "#a73c3c"
         }
@@ -135,7 +134,5 @@ function create_questions(){
         ` : ``
         )
 }
-
-
 
 get_quiz()
