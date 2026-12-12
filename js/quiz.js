@@ -11,18 +11,27 @@ var len = 2
 var cat = localStorage.getItem("category")
 var diff = "medium"
 var type = ""
-var response
-var data
-var answers
+
+
+var quiz = new Quizclass([], [], [], [])
 
 async function get_quiz(){
+    let response
+    let data
+    let answers = []
+    let correct_answers = []
+    let questions = []
+    let types = []
     try {
-        if(cat == -1){
+        if(cat == -1){//Ha napi kvíz
+
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
             data = await data[data.length - 1]
             console.log(Date.now() - data.time)
-            if(data.results == undefined || data.results.length < 1 || Date.now() - data.time >= 86400000){
+
+            if(data.results == undefined || data.results.length < 1 || Date.now() - data.time >= 86400000){//Ha nincs a mai napra kvíz
+
                 response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
                 data = await response.json()
                 let to_send = await data.results
@@ -44,7 +53,7 @@ async function get_quiz(){
             len = data.length
             time = len * 10
         }
-        else{
+        else{//Ha bármelyik másik kvíz
 
             response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
             data = await response.json()
@@ -54,8 +63,29 @@ async function get_quiz(){
                 data = await response.json()
                 //TODO toast vagy valami idk
             }
-            data = await data.results
+            data = data.results
         }
+
+        //Quizclass létrehozása
+        for(let j = 0; j < len; j++){
+
+            let tmp = data[j].incorrect_answers.slice()
+            tmp.push(data[j].correct_answer)
+            shuffle(tmp)
+            answers.push(tmp)
+
+            correct_answers.push(data[j].correct_answer)
+
+            questions.push(data[j].question)
+
+            types.push(data[j].type)
+        }
+
+        quiz.SetAnswers(answers)
+        quiz.SetCorrect_answer(correct_answers)
+        quiz.SetQuestions(questions)
+        quiz.SetTypes(types)
+        console.log(quiz.getTypes())
     }
     catch(error){
         alert(error)//Majd valami bomba modal
@@ -76,7 +106,7 @@ function shuffle(array) {
 function next_question(j){
     if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
-        if (btn.innerHTML == data[i].correct_answer) {
+        if (btn.innerHTML == quiz.getCorrect_answers()[i]) {
             pont++
             btn.style.backgroundColor = "#22b35e"
             btn.style.borderColor = "#22b35e"
@@ -100,9 +130,6 @@ function next_question(j){
         points[0].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
 
         if(i < len){
-            answers = data[i].incorrect_answers.slice()
-            answers.push(data[i].correct_answer)
-            shuffle(answers)
             setTimeout(() => create_questions(), 1500)
         }
         else if(i >= len || time <= 0){
@@ -115,17 +142,17 @@ function next_question(j){
 
 function create_questions(){
     can_answer = true
-    console.log(data[i].correct_answer)
+    let answers = quiz.getAnswers()[i]
     document.querySelector(".gamearea").innerHTML =
         `
         <h2 class="text-center py-5 fs-1">Question ${i + 1}:</h2>
-        <h3 class="text-center py-5 fs-1 kerdes">${data[i].question}</h3>
+        <h3 class="text-center py-5 fs-1 kerdes">${quiz.getQuestions()[i]}</h3>
         <div class="row pt-5 gap-4">
             <button type="button" onclick = "next_question(${0})" class="btn btn-lg col py-4 my-2 valasz v-${0}">${answers[0]}</button>
             <button type="button" onclick = "next_question(${1})" class="btn btn-lg col py-4 my-2 valasz v-${1}">${answers[1]}</button>
         </div>
         `
-        + ((data[i].type == "multiple") ?
+        + ((quiz.getTypes()[i] == "multiple") ?
             `
         <div class="row pt-5 gap-4 pb-5">
             <button type="button" onclick = "next_question(${2})" class="btn btn-lg col py-4 my-2 valasz v-${2}">${answers[2]}</button>
