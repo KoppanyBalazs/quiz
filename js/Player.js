@@ -1,8 +1,8 @@
 class Player{
-    #points
-    #quiz
-    #name
-    #index
+    #points//Játékos elért pontjai
+    #quiz//Quiz, ide nem kell egy quiz osztály, a napi quizekben mentve van mindegyikhez egy dátum ms-ben, azt kell hozzárendelni
+    #name//Játékos neve
+    #index//Játékos száma
 
     constructor(name, index, quiz, points){
         this.set_name(name)
