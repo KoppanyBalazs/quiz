@@ -11,7 +11,7 @@ var len = 2
 var cat = localStorage.getItem("category")
 var diff = "medium"
 var type = ""
-
+var time_of_quiz
 
 var quiz = new Quizclass([], [], [], [])
 
@@ -27,15 +27,14 @@ async function get_quiz(){
 
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
-            data = await data[data.length - 1]
-            console.log(Date.now() - data.time)
+            time_of_quiz = data[data.length - 1].time
 
-            if(data.results == undefined || data.results.length < 1 || Date.now() - data.time >= 86400000){//Ha nincs a mai napra kvíz
+            if(data.length < 1 || Date.now() - time_of_quiz >= 86400000){//Ha nincs a mai napra kvíz
 
                 response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
                 data = await response.json()
                 let to_send = await data.results
-                console.log(to_send)
+                time_of_quiz = Date.now()
 
                 response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes", {
                     method: "POST",
@@ -43,7 +42,7 @@ async function get_quiz(){
                         "Content-type": "application/json"
                     },
                     body: JSON.stringify({
-                        "time" : Date.now(),
+                        "time" : time_of_quiz,
                         "results" : to_send
                     })
                 })
@@ -85,7 +84,6 @@ async function get_quiz(){
         quiz.SetCorrect_answer(correct_answers)
         quiz.SetQuestions(questions)
         quiz.SetTypes(types)
-        console.log(quiz.getTypes())
     }
     catch(error){
         alert(error)//Majd valami bomba modal
@@ -134,6 +132,7 @@ function next_question(j){
         }
         else if(i >= len || time <= 0){
             points[1].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+            clearInterval(time_interval)
             time_interval = null
             exit_modal.show()
         }
@@ -162,4 +161,70 @@ function create_questions(){
         )
 }
 
+async function add_player(input) {//Új játékos hozzáadása
+    let data
+    let can_add = false
+    let names = []
+    try{
+        response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/quiz_players")
+        data = await response.json()
+
+        if(data.length < 1){
+            can_add = true
+        }
+        else{
+            data.forEach(element => {
+                if(element.quiz == time_of_quiz){
+                    names.push(element.name)
+                }
+            });
+
+            if(names.includes(input.value)){
+                can_add = false
+            }
+            else{
+                can_add = true
+            }
+        }
+
+        if(can_add){
+            response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/quiz_players", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+                },
+            body: JSON.stringify({
+                "quiz" : time_of_quiz,
+                "name" : input.value,
+                "points" : pont * time
+                })
+            })
+        }
+        else{
+            input.classList.remove("is-valid")
+            input.classList.add("is-invalid")
+            document.querySelector(".send").disabled = false
+        }
+    }
+    catch(error){
+        alert(error)//Modal majd
+    }
+}
+
 get_quiz()
+
+document.querySelector(".send").addEventListener("click", () => {
+    let input = document.querySelector(".name")
+    if(input.value.length < 4 || input.value.length > 20){
+        input.classList.remove("is-valid")
+        input.classList.add("is-invalid")
+        document.querySelector(".send").disabled = false
+    }
+    else{
+        input.classList.remove("is-invalid")
+        input.classList.add("is-valid")
+        document.querySelector(".send").disabled = true
+
+        add_player()
+    }
+})  
