@@ -40,12 +40,12 @@ class Player{
         return this.#points
     }
 
-    compare(player_points, player_index){
-        if(this.get_points() > player_points){
+    compare(player){
+        if(this.get_points() < player.get_points()){
             return this.get_index()
         }
         else{
-            return player_index
+            return player.get_index()
         }
     }
 

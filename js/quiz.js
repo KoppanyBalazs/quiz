@@ -48,7 +48,7 @@ async function get_quiz(){
                 })
 
             }
-            data = data.results
+            data = data[data.length - 1].results
             len = data.length
             time = len * 10
         }
@@ -162,6 +162,7 @@ function create_questions(){
 }
 
 async function add_player(input) {//Új játékos hozzáadása
+    let response
     let data
     let can_add = false
     let names = []
@@ -225,6 +226,6 @@ document.querySelector(".send").addEventListener("click", () => {
         input.classList.add("is-valid")
         document.querySelector(".send").disabled = true
 
-        add_player()
+        add_player(input)
     }
 })  
