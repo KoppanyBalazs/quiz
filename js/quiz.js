@@ -31,7 +31,7 @@ async function get_quiz(){
             data = await response.json()
             time_of_quiz = data[data.length - 1].time
 
-            if(data.length < 1 || Date.now() - time_of_quiz >= 86400000){//Ha nincs a mai napra kvíz
+            if(data.length < 1 || Date.now() - time_of_quiz >= 86400000){
 
                 response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
                 data = await response.json()
@@ -196,7 +196,7 @@ async function add_player(input) {
             body: JSON.stringify({
                 "quiz" : time_of_quiz,
                 "name" : input.value,
-                "points" : pont * time
+                "points" : pont
                 })
             })
         }
