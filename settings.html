@@ -7,53 +7,55 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-    <title>Beállítások</title>
+    <title>Settings</title>
 </head>
 
 <body class="beallitasok">
     <header class="mb-5">
         <div class="d-flex align-items-center justify-content-between pe-5">
-        <a href="index.html" class="vissza fs-5 m-4 text-black p-3"><i class="bi bi-arrow-left"></i></a>
-    </div>
-    <div class="mb-0 d-flex justify-content-center">
-        <h2 class="tablaheader pb-4">Settings</h2>
-    </div>
+            <a href="index.html" class="vissza fs-5 m-4 text-black p-3"><i class="bi bi-arrow-left"></i></a>
+        </div>
+        <div class="mb-0 d-flex justify-content-center">
+            <h2 class="tablaheader pb-4">Settings</h2>
+        </div>
     </header>
     <main>
         <section class="container inputform p-5 rounded-4 my-5">
-            <form class="mb-5">
+            <form class="mb-5" id="beallitasokForm">
 
 
                 <div class="row g-3 my-4">
                     <div class="col-md-6">
                         <label for="kerdesekSzama" class="form-label">Number of Questions:</label>
-                        <input type="number" class="form-control inputszin" id="kerdesekSzama"
+                        <input type="number" class="form-control inputszin" id="kerdesekSzama" min="1" max="12"
                             aria-label="Kérdések száma">
+                        <div class="invalid-feedback">Adj meg 1 és 12 közötti számot!</div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="questiontype" class="form-label">Question types:</label>
                         <select class="form-select inputszin" id="questiontype" aria-label="Puttony kiválasztása">
                             <option selected disabled>Choose one...</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+                            <option value="1">Multiple Choice</option>
+                            <option value="2">True/False</option>
                         </select>
+                        <div class="invalid-feedback">Válassz kérdéstípust!</div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="masodikKerdes" class="form-label">Question:</label>
+                    <label for="masodikKerdes" class="form-label">Difficulty:</label>
                     <select class="form-select inputszin" id="masodikKerdes" aria-label="Kérdés kiválasztása">
                         <option selected disabled>Choose one...</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                        <option value="1">Easy</option>
+                        <option value="2">Medium</option>
+                        <option value="3">Hard</option>
                     </select>
+                    <div class="invalid-feedback">Válassz nehézségi szintet!</div>
                 </div>
 
                 <div class="d-flex justify-content-end mt-5">
-                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-success" id="mentesGomb">Save</button>
                 </div>
 
             </form>
@@ -62,6 +64,8 @@
     <footer class="text-center p-3">
         <p>Minden jog fenntartva!</p>
     </footer>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/settings.js"></script>
 </body>
 
 </html>
