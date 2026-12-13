@@ -83,7 +83,6 @@ footer {
     left: 0;
     bottom: 0;
     width: 100%;
-    position: fixed;
 }
 
 .card {
@@ -119,15 +118,13 @@ footer {
 .inputform {
     background-color: #ffb800 !important;
     margin-top: 100px;
+    max-width: 300px;
 }
 
 .tablaheader {
     font-size: 40px;
 }
 
-.inputform {
-    max-width: 300px;
-}
 
 @media (min-width: 578px) {
     .tablaheader {
@@ -135,8 +132,8 @@ footer {
     }
 
     .inputform {
-    max-width: 500px;
-}
+        max-width: 500px;
+    }
 
 }
 
@@ -146,8 +143,8 @@ footer {
     }
 
     .inputform {
-    max-width: 600px;
-}
+        max-width: 600px;
+    }
 }
 
 
@@ -157,10 +154,39 @@ footer {
     }
 
     .inputform {
-    max-width: 1280px;
-}
+        max-width: 1280px;
+    }
 }
 
-td, th{
+td,
+th {
     text-align: center;
+}
+
+body.beallitasok {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.beallitasok main {
+    flex: 1;
+}
+
+body.beallitasok footer {
+    position: static;
+}
+
+body.fooldal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.fooldal main {
+    flex: 1;
+}
+
+body.fooldal footer {
+    position: static;
 }
