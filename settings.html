@@ -27,8 +27,7 @@
                 <div class="row g-3 my-4">
                     <div class="col-md-6">
                         <label for="kerdesekSzama" class="form-label">Number of Questions:</label>
-                        <input type="number" class="form-control inputszin" id="kerdesekSzama" min="1" max="12"
-                            aria-label="Kérdések száma">
+                        <input type="number" class="form-control inputszin" id="kerdesekSzama" min="1" max="12" aria-label="Kérdések száma">
                         <div class="invalid-feedback">Adj meg 1 és 12 közötti számot!</div>
                     </div>
 
@@ -36,20 +35,21 @@
                         <label for="questiontype" class="form-label">Question types:</label>
                         <select class="form-select inputszin" id="questiontype" aria-label="Puttony kiválasztása">
                             <option selected disabled>Choose one...</option>
-                            <option value="1">Multiple Choice</option>
-                            <option value="2">True/False</option>
+                            <option value="">Any</option>
+                            <option value="multiple">Multiple Choice</option>
+                            <option value="boolean">True/False</option>
                         </select>
                         <div class="invalid-feedback">Válassz kérdéstípust!</div>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="masodikKerdes" class="form-label">Difficulty:</label>
-                    <select class="form-select inputszin" id="masodikKerdes" aria-label="Kérdés kiválasztása">
+                    <label for="nehezseg" class="form-label">Difficulty:</label>
+                    <select class="form-select inputszin" id="nehezseg" aria-label="Kérdés kiválasztása">
                         <option selected disabled>Choose one...</option>
-                        <option value="1">Easy</option>
-                        <option value="2">Medium</option>
-                        <option value="3">Hard</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
                     </select>
                     <div class="invalid-feedback">Válassz nehézségi szintet!</div>
                 </div>
@@ -62,8 +62,19 @@
         </section>
     </main>
     <footer class="text-center p-2 mt-4">
-        <p>Minden jog fenntartva!</p>
+        <p>All rights reserved!</p>
     </footer>
+            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header bg-success">
+                    <strong class="me-auto text-white">Settings saved!</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body">
+                    Check out the tematic quizes!
+                </div>
+            </div>
+        </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/settings.js"></script>
 </body>

@@ -1,5 +1,6 @@
 const points = document.querySelectorAll(".points")
-const exit_modal = new bootstrap.Modal('#myModal')
+const exit_modal = new bootstrap.Modal("#myModal")
+const error_modal = new bootstrap.Modal("#errorModal")
 
 var pont = 0
 var time = 0
@@ -7,10 +8,10 @@ var time_interval = null
 var i = -1
 
 var can_answer = true
-var len = 2
+var len = (localStorage.getItem("kerdesekSzama") != undefined) ? localStorage.getItem("kerdesekSzama") : 5
 var cat = localStorage.getItem("category")
-var diff = "medium"
-var type = ""
+var diff = (localStorage.getItem("nehezseg") != undefined) ? localStorage.getItem("nehezseg") : "medium"
+var type = (localStorage.getItem("questiontype") != undefined) ? localStorage.getItem("questiontype") : ""
 var time_of_quiz
 
 var quiz = new Quizclass([], [], [], [])
@@ -18,6 +19,7 @@ var quiz = new Quizclass([], [], [], [])
 async function get_quiz(){
     let response
     let data
+    let results
     let answers = []
     let correct_answers = []
     let questions = []
@@ -48,37 +50,31 @@ async function get_quiz(){
                 })
 
             }
-            data = data[data.length - 1].results
-            len = data.length
+            results = data[data.length - 1].results
+            len = results.length
             time = len * 10
         }
         else{//Ha bármelyik másik kvíz
-
             response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
             data = await response.json()
-
-            if(data.response_code == 1){//Ha nem volt elég kérdés adott típusból (I/H vagy választós), mindkét típust engedi
-                response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}`)
-                data = await response.json()
-                //TODO toast vagy valami idk
-            }
-            data = data.results
+            results = data.results
         }
 
         //Quizclass létrehozása
         for(let j = 0; j < len; j++){
 
-            let tmp = data[j].incorrect_answers.slice()
-            tmp.push(data[j].correct_answer)
+            let tmp = results[j].incorrect_answers.slice()
+            tmp.push(results[j].correct_answer)
             shuffle(tmp)
             answers.push(tmp)
 
-            correct_answers.push(data[j].correct_answer)
+            correct_answers.push(results[j].correct_answer)
 
-            questions.push(data[j].question)
+            questions.push(results[j].question)
 
-            types.push(data[j].type)
+            types.push(results[j].type)
         }
+        console.log("fut")
 
         quiz.SetAnswers(answers)
         quiz.SetCorrect_answer(correct_answers)
@@ -86,7 +82,13 @@ async function get_quiz(){
         quiz.SetTypes(types)
     }
     catch(error){
-        alert(error)//Majd valami bomba modal
+        if(data.response_code == 1){
+            document.querySelector(".error").innerHTML = "There are not enough available questions with the current settings, please change them!"
+        }
+        else{
+            document.querySelector(".error").innerHTML = error
+        }
+        error_modal.show()
     }
     next_question(-1)
 }
@@ -105,7 +107,7 @@ function next_question(j){
     if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
         if (btn.innerHTML == quiz.getCorrect_answers()[i]) {
-            pont++
+            pont += (cat == -1 ) ? (time) : 1
             btn.style.backgroundColor = "#22b35e"
             btn.style.borderColor = "#22b35e"
         }
@@ -125,13 +127,13 @@ function next_question(j){
     if(can_answer){
         can_answer = false
         i++
-        points[0].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+        points[0].innerHTML = ((cat == -1) ? `${pont}/${len * (len * 10)}` : `${pont}/${len}`)
 
         if(i < len){
             setTimeout(() => create_questions(), 1500)
         }
         else if(i >= len || time <= 0){
-            points[1].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+            points[1].innerHTML = ((cat == -1) ? `${pont}/${len * (len * 10)}` : `${pont}/${len}`)
             clearInterval(time_interval)
             time_interval = null
             exit_modal.show()
@@ -208,7 +210,8 @@ async function add_player(input) {//Új játékos hozzáadása
         }
     }
     catch(error){
-        alert(error)//Modal majd
+        document.querySelector(".error").innerHTML = error
+        error_modal.show()
     }
 }
 

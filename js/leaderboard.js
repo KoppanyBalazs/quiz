@@ -1,5 +1,11 @@
 var players = []
 var tbody = document.querySelector("tbody")
+const error_modal = new bootstrap.Modal("#errorModal")
+var time_interval = null
+
+var hour = document.querySelector(".hour")
+var min = document.querySelector(".min")
+var sec = document.querySelector(".sec")
 
 async function connect(){
     let p_response//players response
@@ -15,6 +21,22 @@ async function connect(){
         q_data = await q_response.json()
 
         if(q_data.length > 0 && p_data.length > 0 ){
+            let time_left
+            time_interval = setInterval(() => {
+                time_left = (q_data[q_data.length - 1].time + 86400000) - Date.now()
+                hour.innerHTML = parseInt(time_left / 3600000)
+                min.innerHTML = parseInt((time_left % 3600000) / 60000)
+                sec.innerHTML = parseInt(((time_left % 3600000) % 60000) / 1000)
+
+                if(time_left < 1000){
+                    hour.innerHTML = "00"
+                    min.innerHTML = "00"
+                    sec.innerHTML = "00"
+                    clearInterval(time_interval)
+                    time_interval = null
+                }
+            }, 1000)
+
             p_data.forEach(element => {
                 console.log(element.quiz == q_data[q_data.length - 1].time)
                 if(element.quiz == q_data[q_data.length - 1].time){
@@ -24,7 +46,8 @@ async function connect(){
         }
     }
     catch(error){
-        alert(error)//Modal
+        document.querySelector(".error").innerHTML = error
+        error_modal.show()
     }
     return output
 }
@@ -63,7 +86,7 @@ async function create_table_content(){
         }
     }
     else{
-        tbody.innerHTML = `<tr><th colspan = "3" class = "fs-5">Nobody solved todays quiz yet, you can be the first!</th></tr>`
+        tbody.innerHTML = `<tr><th colspan = "3" class = "fs-5 table-warning">Nobody solved todays quiz yet, you can be the first!</th></tr>`
     }
 }
 

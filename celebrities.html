@@ -29,12 +29,29 @@
         <div class="modal" tabindex="-1" id="myModal">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">You completed the quiz!</h5>
+                    <div class="modal-header bg-success">
+                        <h5 class="modal-title text-white">You completed the quiz!</h5>
+                        <a href="index.html" class="ms-auto"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></a>                    </div>
+                    <div class="modal-body">
+                        <p>Your points: <span class="points"></span></p>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="index.html" class="m-0"><button type="button" class="btn btn-outline-secondary p-0"
+                                data-bs-dismiss="modal">Back to the main menu</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" tabindex="-1" id="errorModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger">
+                        <h5 class="modal-title text-white">An error occured</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>Your points: <span class="points"></span></p>
+                        <p><span class="error"></span></p>
                     </div>
                     <div class="modal-footer">
                         <a href="index.html" class="m-0"><button type="button" class="btn btn-outline-secondary p-0"

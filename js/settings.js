@@ -1,13 +1,15 @@
-var szam = document.getElementById("kerdesekSzama");
-var tipus = document.getElementById("questiontype");
-var nehezseg = document.getElementById("masodikKerdes");
-var gomb = document.getElementById("mentesGomb");
+const settings_toast = bootstrap.Toast.getOrCreateInstance(document.querySelector("#liveToast"));
+
+var szam = document.querySelector("#kerdesekSzama");
+var tipus = document.querySelector("#questiontype");
+var nehezseg = document.querySelector("#nehezseg");
+var gomb = document.querySelector("#mentesGomb");
 
 // betöltés, ha van mentett adat
 if (localStorage.getItem("kerdesekSzama") !== null) {
     szam.value = localStorage.getItem("kerdesekSzama");
-    tipus.value = localStorage.getItem("questiontype");
-    nehezseg.value = localStorage.getItem("masodikKerdes");
+    tipus.value = localStorage.getItem("questionType");
+    nehezseg.value = localStorage.getItem("nehezseg");
 }
 
 // mentés gombra
@@ -37,7 +39,7 @@ gomb.addEventListener("click", function () {
     if (mindenJo) {
         localStorage.setItem("kerdesekSzama", szam.value);
         localStorage.setItem("questiontype", tipus.value);
-        localStorage.setItem("masodikKerdes", nehezseg.value);
-        alert("Beállítások elmentve!");
+        localStorage.setItem("nehezseg", nehezseg.value);
+        settings_toast.show();
     }
 });

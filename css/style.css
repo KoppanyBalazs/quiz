@@ -65,7 +65,8 @@ a:hover {
 .sportsheader,
 .celebritiesheader,
 .sportheader,
-.tablaheader {
+.tablaheader,
+.time-left {
     color: #ffb800;
 }
 
