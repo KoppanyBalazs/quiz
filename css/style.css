@@ -164,6 +164,10 @@ th {
     text-align: center;
 }
 
+td{
+    background-color: #fddf92 !important;
+}
+
 body.beallitasok {
     min-height: 100vh;
     display: flex;

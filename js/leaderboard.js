@@ -78,7 +78,7 @@ async function create_table_content(){
             tbody.innerHTML += 
                 `
                 <tr>
-                    <th scope = "row">${i + 1}</th>
+                    <td scope = "row"><strong>${i + 1}</strong></td>
                     <td>${players[i].get_points()}</td>
                     <td>${players[i].get_name()}</td>
                 </tr>
