@@ -11,22 +11,30 @@ var len = 2
 var cat = localStorage.getItem("category")
 var diff = "medium"
 var type = ""
-var response
-var data
-var answers
+var time_of_quiz
+
+var quiz = new Quizclass([], [], [], [])
 
 async function get_quiz(){
+    let response
+    let data
+    let answers = []
+    let correct_answers = []
+    let questions = []
+    let types = []
     try {
-        if(cat == -1){
+        if(cat == -1){//Ha napi kvíz
+
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
-            data = await data[data.length - 1]
+            time_of_quiz = data[data.length - 1].time
 
-            if(data.results == undefined || data.results.length < 1 || data.time - Date.now() >= 86400000){
+            if(data.length < 1 || Date.now() - time_of_quiz >= 86400000){//Ha nincs a mai napra kvíz
+
                 response = await fetch("https://opentdb.com/api.php?amount=10&difficulty=medium")
                 data = await response.json()
                 let to_send = await data.results
-                console.log(to_send)
+                time_of_quiz = Date.now()
 
                 response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes", {
                     method: "POST",
@@ -34,17 +42,17 @@ async function get_quiz(){
                         "Content-type": "application/json"
                     },
                     body: JSON.stringify({
-                        "time" : Date.now(),
+                        "time" : time_of_quiz,
                         "results" : to_send
                     })
                 })
 
             }
-            data = data.results
+            data = data[data.length - 1].results
             len = data.length
             time = len * 10
         }
-        else{
+        else{//Ha bármelyik másik kvíz
 
             response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
             data = await response.json()
@@ -54,8 +62,28 @@ async function get_quiz(){
                 data = await response.json()
                 //TODO toast vagy valami idk
             }
-            data = await data.results
+            data = data.results
         }
+
+        //Quizclass létrehozása
+        for(let j = 0; j < len; j++){
+
+            let tmp = data[j].incorrect_answers.slice()
+            tmp.push(data[j].correct_answer)
+            shuffle(tmp)
+            answers.push(tmp)
+
+            correct_answers.push(data[j].correct_answer)
+
+            questions.push(data[j].question)
+
+            types.push(data[j].type)
+        }
+
+        quiz.SetAnswers(answers)
+        quiz.SetCorrect_answer(correct_answers)
+        quiz.SetQuestions(questions)
+        quiz.SetTypes(types)
     }
     catch(error){
         alert(error)//Majd valami bomba modal
@@ -76,7 +104,7 @@ function shuffle(array) {
 function next_question(j){
     if(j > -1 && can_answer){
         let btn = document.querySelector(`.v-${j}`)
-        if (btn.innerHTML == data[i].correct_answer) {
+        if (btn.innerHTML == quiz.getCorrect_answers()[i]) {
             pont++
             btn.style.backgroundColor = "#22b35e"
             btn.style.borderColor = "#22b35e"
@@ -100,13 +128,11 @@ function next_question(j){
         points[0].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
 
         if(i < len){
-            answers = data[i].incorrect_answers.slice()
-            answers.push(data[i].correct_answer)
-            shuffle(answers)
             setTimeout(() => create_questions(), 1500)
         }
         else if(i >= len || time <= 0){
             points[1].innerHTML = ((cat == -1) ? `${pont * time}/${len * (len * 10)}` : `${pont}/${len}`)
+            clearInterval(time_interval)
             time_interval = null
             exit_modal.show()
         }
@@ -115,17 +141,17 @@ function next_question(j){
 
 function create_questions(){
     can_answer = true
-    console.log(data[i].correct_answer)
+    let answers = quiz.getAnswers()[i]
     document.querySelector(".gamearea").innerHTML =
         `
         <h2 class="text-center py-5 fs-1">Question ${i + 1}:</h2>
-        <h3 class="text-center py-5 fs-1 kerdes">${data[i].question}</h3>
+        <h3 class="text-center py-5 fs-1 kerdes">${quiz.getQuestions()[i]}</h3>
         <div class="row pt-5 gap-4">
             <button type="button" onclick = "next_question(${0})" class="btn btn-lg col py-4 my-2 valasz v-${0}">${answers[0]}</button>
             <button type="button" onclick = "next_question(${1})" class="btn btn-lg col py-4 my-2 valasz v-${1}">${answers[1]}</button>
         </div>
         `
-        + ((data[i].type == "multiple") ?
+        + ((quiz.getTypes()[i] == "multiple") ?
             `
         <div class="row pt-5 gap-4 pb-5">
             <button type="button" onclick = "next_question(${2})" class="btn btn-lg col py-4 my-2 valasz v-${2}">${answers[2]}</button>
@@ -135,4 +161,71 @@ function create_questions(){
         )
 }
 
+async function add_player(input) {//Új játékos hozzáadása
+    let response
+    let data
+    let can_add = false
+    let names = []
+    try{
+        response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/quiz_players")
+        data = await response.json()
+
+        if(data.length < 1){
+            can_add = true
+        }
+        else{
+            data.forEach(element => {
+                if(element.quiz == time_of_quiz){
+                    names.push(element.name)
+                }
+            });
+
+            if(names.includes(input.value)){
+                can_add = false
+            }
+            else{
+                can_add = true
+            }
+        }
+
+        if(can_add){
+            response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/quiz_players", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+                },
+            body: JSON.stringify({
+                "quiz" : time_of_quiz,
+                "name" : input.value,
+                "points" : pont * time
+                })
+            })
+        }
+        else{
+            input.classList.remove("is-valid")
+            input.classList.add("is-invalid")
+            document.querySelector(".send").disabled = false
+        }
+    }
+    catch(error){
+        alert(error)//Modal majd
+    }
+}
+
 get_quiz()
+
+document.querySelector(".send").addEventListener("click", () => {
+    let input = document.querySelector(".name")
+    if(input.value.length < 4 || input.value.length > 20){
+        input.classList.remove("is-valid")
+        input.classList.add("is-invalid")
+        document.querySelector(".send").disabled = false
+    }
+    else{
+        input.classList.remove("is-invalid")
+        input.classList.add("is-valid")
+        document.querySelector(".send").disabled = true
+
+        add_player(input)
+    }
+})  

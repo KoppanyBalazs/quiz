@@ -1,8 +1,8 @@
 class Player{
-    #points
-    #quiz
-    #name
-    #index
+    #points//Játékos elért pontjai
+    #quiz//Quiz, ide nem kell egy quiz osztály, a napi quizekben mentve van mindegyikhez egy dátum ms-ben, azt kell hozzárendelni
+    #name//Játékos neve
+    #index//Játékos száma
 
     constructor(name, index, quiz, points){
         this.set_name(name)
@@ -40,12 +40,12 @@ class Player{
         return this.#points
     }
 
-    compare(player_points, player_index){
-        if(this.get_points() > player_points){
+    compare(player){
+        if(this.get_points() < player.get_points()){
             return this.get_index()
         }
         else{
-            return player_index
+            return player.get_index()
         }
     }
 

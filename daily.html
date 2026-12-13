@@ -27,7 +27,7 @@
         </section>
     </main>
     <footer>
-        <div class="modal" tabindex="-1" id="myModal">
+        <div class="modal" tabindex="-1" id="myModal" data-bs-backdrop="false">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -36,6 +36,16 @@
                     </div>
                     <div class="modal-body">
                         <p>Your points: <span class="points"></span></p>
+                        <form>
+                            <label>Enter your name if you want to be featured on todays leaderboard!</label>
+                            <div class="d-flex flex-row my-2">
+                                <div class="m-2">
+                                    <input type="text" class="form-control name" name="name"required>
+                                    <div class="invalid-feedback text-wrap">Please enter a unique name between 4 and 15 characters!</div>
+                                </div>
+                                <div class="my-2 mx-3"><button type="button" class="btn btn-outline-success send">Send</button></div>
+                            </div>
+                        </form>
                     </div>
                     <div class="modal-footer">
                         <a href="index.html" class="m-0"><button type="button" class="btn btn-outline-secondary p-0"
@@ -48,6 +58,8 @@
 
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/set_type.js"></script>
+    <script src="js/Quizclass.js"></script>
+    <script src="js/Player.js"></script>
     <script src="js/quiz.js"></script>
 </body>
 
