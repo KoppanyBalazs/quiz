@@ -1,11 +1,8 @@
-var path = window.location.pathname//get html filename
-var segments = path.split('/')// path --> lista
-var name = segments.pop()//segments --> utolsó tag
+var path = window.location.pathname
+var segments = path.split('/')
+var name = segments.pop()
 
-console.log(name)
 
-//Olyan mint az if csak akkor használandó ha sok lenne az else-if
-//switch(valtozo_nev) case ERTEK: --> break kell vagy nem áll meg az első igaz érték után
 switch(name){
     case "daily.html":
         localStorage.setItem("category", -1)

@@ -25,7 +25,7 @@ async function get_quiz(){
     let questions = []
     let types = []
     try {
-        if(cat == -1){//Ha napi kvíz
+        if(cat == -1){
 
             response = await fetch("https://reeldev.hu/api/6b127f11e975e589615402/daily_quizes")
             data = await response.json()
@@ -54,13 +54,12 @@ async function get_quiz(){
             len = results.length
             time = len * 10
         }
-        else{//Ha bármelyik másik kvíz
+        else{
             response = await fetch(`https://opentdb.com/api.php?amount=${len}&category=${cat}&difficulty=${diff}` + ((type != "") ? `&type=${type}` : type))
             data = await response.json()
             results = data.results
         }
 
-        //Quizclass létrehozása
         for(let j = 0; j < len; j++){
 
             let tmp = results[j].incorrect_answers.slice()
@@ -74,7 +73,6 @@ async function get_quiz(){
 
             types.push(results[j].type)
         }
-        console.log("fut")
 
         quiz.SetAnswers(answers)
         quiz.SetCorrect_answer(correct_answers)
@@ -93,7 +91,6 @@ async function get_quiz(){
     next_question(-1)
 }
 
-//Stack overflow my goat
 function shuffle(array) {
     for (var i = array.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -116,7 +113,7 @@ function next_question(j){
             btn.style.borderColor = "#a73c3c"
         }
     }
-    else if(j == -1 && cat == -1){//Ha most hozom létre az első kérdést és a kategória a napi kvíz
+    else if(j == -1 && cat == -1){
         time_interval = setInterval(() => {
             time--
             document.querySelector(".min").innerHTML = ((parseInt(time / 60) > 0) ? parseInt(time / 60) : "00")
@@ -163,7 +160,7 @@ function create_questions(){
         )
 }
 
-async function add_player(input) {//Új játékos hozzáadása
+async function add_player(input) {
     let response
     let data
     let can_add = false
